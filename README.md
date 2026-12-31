@@ -206,8 +206,7 @@ this app". See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-[Apache 2.0](LICENSE). VoxPlume is built from MIT-licensed code, which stays
-under the MIT licence: see [LICENSE-MIT](LICENSE-MIT) and [NOTICE](NOTICE).
+[Apache 2.0](LICENSE). Credits for the code VoxPlume is built from are in [NOTICE](NOTICE).
 
 Downloads keep their own licences: each speech and writing model (see its page),
 [LanguageTool](https://languagetool.org) (LGPL),

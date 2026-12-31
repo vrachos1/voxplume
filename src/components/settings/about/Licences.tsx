@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../../ui/Button";
 import notice from "../../../../NOTICE?raw";
 import licence from "../../../../LICENSE?raw";
-import baseLicence from "../../../../LICENSE-MIT?raw";
 
 // The licences of the code VoxPlume is built from require these notices to
 // travel with the app. Do not remove them.
@@ -35,7 +34,7 @@ export const Licences = () => {
             {t("settings.about.acknowledgments.ggml.details")}
           </p>
           <pre className="whitespace-pre-wrap text-xs text-ink-3">
-            {[notice, baseLicence, licence].join("\n\n")}
+            {[notice, licence].join("\n\n")}
           </pre>
         </>
       )}
