@@ -1,0 +1,15 @@
+name: Something is broken
+description: VoxPlume did something wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Which app were you typing in?
+  - type: input
+    attributes:
+      label: Windows version and speech model

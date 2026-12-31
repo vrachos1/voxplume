@@ -1,0 +1,92 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VoxPlume",
+  "version": "1.1.2",
+  "identifier": "app.voxplume.desktop",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": ["**"],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVEOTlDNTQ1REI2NDE2Q0YKUldUUEZtVGJSY1daN2R5WXBlbllWRGhoZ0xxOG9SYmtZeS90cGQ1VlFRZjN4WmRzUmZHV2tMWWsK",
+      "endpoints": [
+        "https://github.com/vrachos1/voxplume/releases/latest/download/latest.json"
+      ],
+      "windows": { "installMode": "passive" }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": false,
+    "targets": "all",
+    "resources": ["resources/**/*"],
+    "license": "Apache-2.0",
+    "publisher": "VoxPlume",
+    "copyright": "VoxPlume",
+    "shortDescription": "Private dictation, correction and rewriting on your PC",
+    "homepage": "https://github.com/vrachos1/voxplume",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "files": {},
+      "hardenedRuntime": true,
+      "minimumSystemVersion": "10.15",
+      "signingIdentity": "-",
+      "entitlements": "Entitlements.plist"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libgtk-layer-shell0", "libssl3t64 | libssl3"],
+        "files": {
+          "/usr/lib/Handy": "transcribe-libs"
+        }
+      },
+      "rpm": {
+        "depends": ["libgtk-layer-shell.so.0()(64bit)"],
+        "compression": {
+          "type": "none"
+        },
+        "files": {
+          "/usr/lib/Handy": "transcribe-libs"
+        }
+      },
+      "appimage": {
+        "bundleMediaFramework": true,
+        "files": {
+          "/usr/lib": "transcribe-libs"
+        }
+      }
+    },
+    "windows": {
+      "nsis": {
+        "template": "nsis/installer.nsi",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "nsis/header.bmp",
+        "sidebarImage": "nsis/sidebar.bmp"
+      }
+    }
+  }
+}

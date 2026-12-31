@@ -1,0 +1,161 @@
+/* Welcome: the three boxes arrive one after another. */
+.vp-card {
+  animation: vp-arrive 0.5s ease-out both;
+}
+.vp-card:nth-child(2) {
+  animation-delay: 0.45s;
+}
+.vp-card:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+.vp-demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+}
+.vp-demo p {
+  margin: 0;
+  line-height: 1.7;
+}
+.vp-capsule {
+  display: inline-block;
+  width: 92px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-background);
+}
+.vp-capsule svg {
+  display: block;
+}
+.vp-word {
+  display: inline-block;
+  animation: vp-ink 5.6s ease-out infinite;
+}
+.vp-word:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.vp-word:nth-child(3) {
+  animation-delay: 0.8s;
+}
+.vp-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-inline-start: 3px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: vp-caret 1s steps(1) infinite;
+}
+
+/* The wrong and the right word share one cell, so nothing can overlap. */
+.vp-swap {
+  display: inline-grid;
+  justify-items: center;
+}
+.vp-swap > span {
+  grid-area: 1 / 1;
+}
+.vp-from {
+  text-decoration: underline solid #e63030 2px;
+  text-underline-offset: 5px;
+  animation: vp-from 6s ease-in-out infinite;
+}
+.vp-to {
+  animation: vp-to 6s ease-in-out infinite;
+}
+
+.vp-rewrite {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.vp-rewrite p {
+  grid-area: 1 / 1;
+}
+.vp-rewrite mark {
+  background: var(--color-line-strong);
+  color: inherit;
+}
+.vp-before {
+  animation: vp-from 6s ease-in-out infinite;
+}
+.vp-after {
+  animation: vp-to 6s ease-in-out infinite;
+}
+
+@keyframes vp-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes vp-ink {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  18%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes vp-from {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes vp-to {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  54%,
+  90% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-card,
+  .vp-word,
+  .vp-caret,
+  .vp-from,
+  .vp-to,
+  .vp-before,
+  .vp-after {
+    animation: none;
+  }
+  .vp-from,
+  .vp-before {
+    opacity: 0;
+  }
+}
